@@ -148,6 +148,120 @@ a.paper-link:hover{
   text-decoration-color:var(--teal-dark);
 }
 
+
+/* Paper recognition, news and media coverage */
+.paper-highlights{
+  margin-top:.5rem;
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:.94rem;
+  line-height:1.55;
+}
+
+.paper-highlights > div + div{
+  margin-top:.2rem;
+}
+
+.paper-highlights strong{
+  color:#4b5563;
+  font-weight:600;
+}
+
+/* Collapsible abstracts and figures (native HTML; no JavaScript needed) */
+.paper-disclosure{
+  margin:.55rem 0 0;
+  font-family:var(--font-sans);
+  font-size:.94rem;
+}
+
+.page__content .paper-disclosure > summary{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  padding:.2rem .65rem;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:var(--card-bg);
+  color:var(--teal);
+  font-weight:600;
+  line-height:1.5;
+  cursor:pointer;
+  list-style:none;
+  transition:background .15s ease, border-color .15s ease;
+}
+
+/* Hide the browser's default triangle; use a + / − indicator instead. */
+.paper-disclosure > summary::-webkit-details-marker{
+  display:none;
+}
+
+.paper-disclosure > summary::marker{
+  content:"";
+}
+
+.paper-disclosure > summary::after{
+  content:"+";
+  font-size:1.1em;
+  font-weight:600;
+  line-height:1;
+}
+
+.paper-disclosure[open] > summary::after{
+  content:"−";
+}
+
+.page__content .paper-disclosure > summary:hover{
+  background:#f0fdfa;
+  border-color:var(--teal);
+}
+
+.paper-disclosure > summary:focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:3px;
+}
+
+.paper-disclosure-content{
+  margin-top:.65rem;
+  padding:.75rem 1rem;
+  border-left:2px solid var(--teal);
+  background:#f8fafc;
+  color:var(--ink);
+  font-size:.94rem;
+  line-height:1.65;
+}
+
+.page__content .paper-disclosure-content p{
+  margin:0;
+  font-size:inherit;
+}
+
+.page__content .paper-disclosure-content p + p{
+  margin-top:.6rem;
+}
+
+.paper-figure{
+  display:block;
+  margin:0;
+}
+
+.paper-figure img{
+  display:block;
+  width:100%;
+  max-width:700px;
+  height:auto;
+  margin:0 auto;
+  border-radius:4px;
+}
+
+.paper-figure figcaption{
+  display:block;
+  margin:.55rem 0 0;
+  color:var(--muted);
+  font-size:.85rem;
+  line-height:1.45;
+  text-align:left;
+}
+
 /* Presentation history */
 .presented{
   display:block;
@@ -254,30 +368,91 @@ small.badge{
 
   <ul class="list-papers">
 
-        <li>
+    <li>
       <span class="paper-title">
         <a
           class="paper-link"
           href="https://carolemarullaz.github.io/research/"
           target="_blank"
           rel="noopener"
-        >Make or Buy? Allocative Energy Efficiency in Production Networks -- [this is Carole's JMP!]</a> 
+        >Make or Buy? Allocative Energy Efficiency in Production Networks</a>
       </span>
+
+      <span class="paper-status">(Carole's Job Market Paper)</span>
 
       <br>
 
-      <span class="paper-meta">
-        with Carole Marullaz  
-      </span>
+      <span class="paper-meta">with Carole Marullaz</span>
 
-      
+      <div class="paper-highlights">
+        <div>
+          <strong>Awards &amp; news:</strong>
+          Special Mention —
+          <a
+            class="paper-link"
+            href="https://www.unicreditfoundation.org/en/news-and-media/13th-ed-2026-economic-job-market-best-paper-award-the-winners"
+            target="_blank"
+            rel="noopener"
+          >2026 Economics Job Market Best Paper Award</a>,
+          EEA and UniCredit Foundation (awarded to Carole).
+        </div>
+        <div>
+          <strong>Media coverage:</strong>
+          <a
+            class="paper-link"
+            href="https://e-axes.org/research/make-or-buy-carbon-pricing-and-producer-selection-in-production-networks/"
+            target="_blank"
+            rel="noopener"
+          >E-axes Forum</a>
+        </div>
+      </div>
+
+      <!-- Replace this paraphrased abstract with your preferred manuscript version if desired. -->
+      <details class="paper-disclosure">
+        <summary>Abstract</summary>
+        <div class="paper-disclosure-content">
+          <p>
+     irms differ vastly in the energy they need to produce the same input, so the aggregate energy used in a supply chain depends on which producer is selected at each step. We show that, when energy prices do not reflect the social cost of emissions, they distort this selection, generating a new extensive margin of energy-use misallocation across producers. Quantifying this margin requires accounting for in-house production, since the actual producer of an input may be the buyer itself and a firm’s observed energy intensity reflects both its energy efficiency and the energy requirements of the inputs it makes itself. We embed a model of make-or-buy decisions in a sequential production network calibrated to Italian firm-to-firm transaction data and develop a method to infer each firm’s unobserved in-house input set from observed transactions. 
+          </p>
+          <p>
+Comparing actual to potential producers, we document widespread energy efficiency gaps: for most inputs, a more energy-efficient producer is available. Many of these gaps are justified by differences in relationship-specific gains from outsourcing, but correcting those that are not cuts the energy needed per unit of output by 12%, a fifth of the reduction achieved by optimal carbon pricing, and accounts for around a tenth of its welfare gains. Switching between making and buying inputs delivers more than half of these savings. 
+          </p>
+        </div>
+      </details>
+
+      <!--
+        OPTIONAL FIGURE: copy this block to any paper and remove the surrounding
+        comment once the figure has been uploaded to your website's files folder.
+        Replace the filename, alternative text and caption.
+
+      <details class="paper-disclosure">
+        <summary>Figure</summary>
+        <div class="paper-disclosure-content">
+          <figure class="paper-figure">
+            <img src="{{ '/files/your-figure.png' | relative_url }}"
+                 alt="Describe what the figure shows"
+                 loading="lazy"
+                 decoding="async">
+            <figcaption>Figure caption.</figcaption>
+          </figure>
+        </div>
+      </details>
+      -->
+
       <span class="presented">
-Presented by Carole at the University of Zurich, Yale University, Sciences Po, the SAEE Student Workshop, the Swiss Macro Workshop, the UZH Environmental Policy for the Green Transition Workshop, the 2025 CEPR Paris Symposium, the 2026 STEG Annual Conference, the PSE-CEPR Policy Forum, the FNRS Namur Summer School, the 2026 Workshop on International Economic Networks (WIEN), the CEPR Climate Change and the Environment Symposium, the Banca d'Italia/CEPR/EIEF/World Bank Conference on Firm Dynamics, Investment and Aggregate Growth and the Applied Young Economists' Webinar
- </span>
- 
+        Presented by Carole at the University of Zurich, Yale University,
+        Sciences Po, the SAEE Student Workshop, the Swiss Macro Workshop,
+        the UZH Environmental Policy for the Green Transition Workshop,
+        the 2025 CEPR Paris Symposium, the 2026 STEG Annual Conference,
+        the PSE-CEPR Policy Forum, the FNRS Namur Summer School,
+        the 2026 Workshop on International Economic Networks (WIEN),
+        the CEPR Climate Change and the Environment Symposium,
+        the Banca d'Italia/CEPR/EIEF/World Bank Conference on Firm Dynamics,
+        Investment and Aggregate Growth and the Applied Young Economists' Webinar
+      </span>
     </li>
-    
- 
+
+
     <li>
       <span class="paper-title">
         <a
@@ -290,19 +465,24 @@ Presented by Carole at the University of Zurich, Yale University, Sciences Po, t
 
       <span class="paper-status">(submitted)</span>
 
-      <a
-        class="paper-link"
-        href="https://cepr.org/voxeu/columns/impact-trade-wars-firms-third-countries"
-        target="_blank"
-        rel="noopener"
-      >[VoxEU]</a>
-
       <br>
 
       <span class="paper-meta">
         with Francesco Paolo Conteduca, Marco Errico, Fabrizio Leone,
         Ludovic Panon
       </span>
+
+      <div class="paper-highlights">
+        <div>
+          <strong>Media coverage:</strong>
+          <a
+            class="paper-link"
+            href="https://cepr.org/voxeu/columns/impact-trade-wars-firms-third-countries"
+            target="_blank"
+            rel="noopener"
+          >VoxEU</a>
+        </div>
+      </div>
     </li>
 
     <li>
@@ -344,7 +524,8 @@ Presented by Carole at the University of Zurich, Yale University, Sciences Po, t
       </span>
     </li>
 
-      </ul>
+  </ul>
+</section>
 
 <hr class="section">
 
@@ -446,8 +627,6 @@ Presented by Carole at the University of Zurich, Yale University, Sciences Po, t
       </span>
     </li>
   </ul>
-</section>
-
 </section>
 
 <hr class="section">
@@ -607,3 +786,4 @@ Presented by Carole at the University of Zurich, Yale University, Sciences Po, t
     </li>
   </ul>
 </section>
+
